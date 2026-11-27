@@ -1,0 +1,45 @@
+version 2.0
+
+config setup
+	logfile=/tmp/pluto-eap-identity-misbinding.log
+	logtime=no
+	logappend=no
+	dumpdir=/tmp
+	plutodebug=all
+
+conn eap-low
+	type=tunnel
+	ikev2=insist
+	left=@@RESPONDER_IP@@
+	leftsubnet=198.51.100.0/24
+	leftcert=eap-poc-low-server
+	leftid=@low-gateway.eap.test
+	leftauth=eaponly
+	leftautheap=tls
+	right=%any
+	rightid=@low-client.eap.test
+	rightauth=eaponly
+	rightautheap=tls
+	rightaddresspool=10.250.10.1-10.250.10.20
+	rightsendcert=never
+	require-id-on-certificate=yes
+	auto=add
+
+conn eap-admin
+	type=tunnel
+	ikev2=insist
+	left=@@RESPONDER_IP@@
+	leftsubnet=203.0.113.0/24
+	leftcert=eap-poc-admin-server
+	leftid=@admin-gateway.eap.test
+	leftauth=eaponly
+	leftautheap=tls
+	right=%any
+	rightid=@admin.eap.test
+	rightauth=eaponly
+	rightautheap=tls
+	rightaddresspool=10.250.20.1-10.250.20.20
+	rightsendcert=never
+	require-id-on-certificate=yes
+	auto=add
+

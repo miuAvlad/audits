@@ -1,0 +1,58 @@
+connections {
+	control-low {
+		version = 2
+		local_addrs = @@INITIATOR_IP@@
+		remote_addrs = @@RESPONDER_IP@@
+		vips = 0.0.0.0
+		mobike = no
+		children {
+			control-low-child {
+				start_action = none
+				remote_ts = 198.51.100.0/24
+			}
+		}
+		local-0 {
+			auth = eap
+			id = @low-client.eap.test
+			eap_id = @low-client.eap.test
+			certs = /etc/strongswan/swanctl/x509/eap-poc-low-client.crt
+		}
+		remote-0 {
+			auth = eap
+			id = @low-gateway.eap.test
+		}
+	}
+
+	exploit-admin {
+		version = 2
+		local_addrs = @@INITIATOR_IP@@
+		remote_addrs = @@RESPONDER_IP@@
+		vips = 0.0.0.0
+		mobike = no
+		children {
+			exploit-admin-child {
+				start_action = none
+				remote_ts = 203.0.113.0/24
+			}
+		}
+		local-0 {
+			auth = eap
+			id = @admin.eap.test
+			eap_id = @low-client.eap.test
+			certs = /etc/strongswan/swanctl/x509/eap-poc-low-client.crt
+		}
+		remote-0 {
+			auth = eap
+			id = @admin-gateway.eap.test
+		}
+	}
+}
+
+pools {}
+authorities {}
+secrets {
+	ecdsa-low-client {
+		file = /etc/strongswan/swanctl/ecdsa/eap-poc-low-client.key
+	}
+}
+
